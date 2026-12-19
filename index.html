@@ -1,13 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DevDock — Free Local WordPress & Laravel Server Studio for Windows</title>
   <meta name="description" content="Download DevDock Free — a fast, modern Windows desktop local server studio to install and manage WordPress & Laravel in one click." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- Scroll Reading Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -26,19 +32,19 @@
           </svg>
         </span>
         <span class="brand-name">DevDock</span>
-        <span class="brand-tag">FREE</span>
+        <span class="brand-tag" data-i18n="brand_tag">FREE</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features" data-i18n="nav_features">Features</a>
-        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#how" data-i18n="nav_how">Install Guide</a>
         <a href="#compare" data-i18n="nav_compare">Compare</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
 
       <div class="nav-cta">
         <button class="lang-btn" id="lang-toggle" title="Switch language">বাংলা</button>
-        <a class="btn btn-primary btn-sm" href="./downloads/DevDock-v4.0-Windows.zip" download data-download="true">
+        <a class="btn btn-primary btn-sm btn-shimmer" href="./downloads/DevDock-v4.0-Windows.zip" download data-download="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="btn_download">Download Free</span>
         </a>
@@ -49,30 +55,34 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-orb orb-2" aria-hidden="true"></div>
+      <div class="hero-orb orb-3" aria-hidden="true"></div>
+
       <div class="container hero-inner">
-        <div class="hero-pill">
+        <div class="hero-pill hero-anim" style="--d:0ms">
           <span class="pulse-dot"></span>
           <span data-i18n="hero_pill">v4.0.0 Released · 100% Free for Windows 10 & 11</span>
         </div>
 
-        <h1 class="hero-title" data-i18n="hero_title">
+        <h1 class="hero-title hero-anim" style="--d:90ms" data-i18n="hero_title">
           Local <span class="accent">WordPress & Laravel</span> servers in one click.
         </h1>
 
-        <p class="hero-subtitle" data-i18n="hero_sub">
+        <p class="hero-subtitle hero-anim" style="--d:170ms" data-i18n="hero_sub">
           A blazing-fast, beautifully crafted Windows desktop studio that replaces clunky server panels. Spin up WordPress in ~2.5 seconds, scaffold Laravel automatically, and manage MariaDB visually — completely free.
         </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="./downloads/DevDock-v4.0-Windows.zip" download data-download="true">
+        <div class="hero-actions hero-anim" style="--d:240ms">
+          <a class="btn btn-primary btn-lg btn-shimmer" href="./downloads/DevDock-v4.0-Windows.zip" download data-download="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="hero_dl">Download for Windows</span>
             <span class="btn-meta">65.6 KB</span>
           </a>
-          <a class="btn btn-ghost btn-lg" href="#download-box" data-i18n="hero_alt">View Release Details</a>
+          <a class="btn btn-ghost btn-lg" href="#how" data-i18n="hero_alt">See Install Guide</a>
         </div>
 
-        <div class="trust-row">
+        <div class="trust-row hero-anim" style="--d:310ms">
           <span><strong>✓</strong> <span data-i18n="t1">100% Free Forever</span></span>
           <span><strong>✓</strong> <span data-i18n="t2">No Account Required</span></span>
           <span><strong>✓</strong> <span data-i18n="t3">~2.5s WordPress Copy</span></span>
@@ -80,7 +90,7 @@
         </div>
 
         <!-- Interactive Live App Mockup -->
-        <div class="mockup-wrap">
+        <div class="mockup-wrap hero-anim" style="--d:380ms">
           <div class="mockup-window">
             <div class="mock-titlebar">
               <div class="mock-dots"><span></span><span></span><span></span></div>
@@ -98,11 +108,130 @@
                 <button class="mock-nav" data-mock="laravel">Laravel <em class="b-lv">1</em></button>
                 <button class="mock-nav" data-mock="databases">Databases</button>
               </aside>
-              <div class="mock-main" id="mock-stage">
-                <!-- Populated dynamically by script.js -->
-              </div>
+              <div class="mock-main" id="mock-stage"></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Graphic Install Process -->
+    <section class="section section-soft" id="how">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow" data-i18n="how_eye">Visual Install Guide</span>
+          <h2 data-i18n="how_title">Up and running in 3 visual steps.</h2>
+          <p data-i18n="how_sub">No terminal commands, no confusing Apache configs — just download, open, and click.</p>
+        </div>
+
+        <div class="visual-flow">
+          <!-- Animated dashed connector line on desktop -->
+          <svg class="flow-connector" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 165 20 L 835 20" stroke="#FA699E" stroke-width="2.5" stroke-dasharray="9 8" fill="none" class="dash-anim"/>
+          </svg>
+
+          <!-- Step 1 Graphic -->
+          <article class="vstep-card reveal" style="--sd:0ms">
+            <div class="vstep-num">01</div>
+            <div class="vstep-graphic g-dl" aria-hidden="true">
+              <div class="g-browser-mini">
+                <div class="g-bar"><i></i><i></i><i></i></div>
+                <div class="g-dl-card">
+                  <div class="g-zip-icon">
+                    <svg viewBox="0 0 40 48" fill="none">
+                      <rect x="2" y="2" width="36" height="44" rx="7" fill="#FFF1F6" stroke="#FA699E" stroke-width="2.2"/>
+                      <rect x="17" y="6" width="6" height="4" rx="1" fill="#FA699E"/>
+                      <rect x="17" y="13" width="6" height="4" rx="1" fill="#FA699E"/>
+                      <rect x="17" y="20" width="6" height="4" rx="1" fill="#FA699E"/>
+                      <rect x="14" y="27" width="12" height="10" rx="2.5" fill="#FA699E"/>
+                      <text x="20" y="34.5" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="800" font-family="sans-serif">ZIP</text>
+                    </svg>
+                  </div>
+                  <div class="g-dl-info">
+                    <strong>DevDock-v4.0.zip</strong>
+                    <span>65.6 KB · Ready</span>
+                    <div class="g-mini-prog"><span></span></div>
+                  </div>
+                  <div class="g-arrow-bounce">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#FA699E" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="16"/><polyline points="7 12 12 17 17 12"/></svg>
+                  </div>
+                </div>
+                <div class="g-extract-chip">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="#16a34a" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+                  <span>Extract All → DevDock/</span>
+                </div>
+              </div>
+            </div>
+            <h3 data-i18n="s1_t">Download & Extract ZIP</h3>
+            <p data-i18n="s1_d">Click Download Free to grab <code>DevDock-v4.0-Windows.zip</code> (65.6 KB), right-click and choose <strong>Extract All...</strong></p>
+          </article>
+
+          <!-- Step 2 Graphic -->
+          <article class="vstep-card reveal" style="--sd:120ms">
+            <div class="vstep-num">02</div>
+            <div class="vstep-graphic g-app" aria-hidden="true">
+              <div class="g-desktop">
+                <div class="g-exe-wrap">
+                  <span class="g-ripple"></span>
+                  <span class="g-ripple r2"></span>
+                  <div class="g-exe-icon">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <rect x="2" y="2" width="28" height="28" rx="9" fill="#FA699E"/>
+                      <path d="M10 13.2L16 9.6l6 3.6v5.6L16 22.4l-6-3.6v-5.6z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round"/>
+                      <path d="M16 15.6v6.8M10 13.2l6 3.4 6-3.4" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <span class="g-exe-label">DevDock.exe</span>
+                </div>
+                <div class="g-detect-stack">
+                  <div class="g-det d1"><i class="ok">✓</i> PHP 8.2</div>
+                  <div class="g-det d2"><i class="ok">✓</i> MariaDB 11.8</div>
+                  <div class="g-det d3"><i class="ok">✓</i> Node & Git</div>
+                </div>
+              </div>
+            </div>
+            <h3 data-i18n="s2_t">Double-Click DevDock.exe</h3>
+            <p data-i18n="s2_d">Opens instantly with a System Tray icon and automatically detects PHP, MariaDB, Node.js, Git, and VS Code.</p>
+          </article>
+
+          <!-- Step 3 Graphic -->
+          <article class="vstep-card reveal" style="--sd:240ms">
+            <div class="vstep-num">03</div>
+            <div class="vstep-graphic g-live" aria-hidden="true">
+              <div class="g-install-box">
+                <div class="g-inst-head">
+                  <strong>Installing Site...</strong>
+                  <span class="g-pct-badge">100%</span>
+                </div>
+                <div class="g-inst-bar"><span></span></div>
+                <div class="g-live-list">
+                  <div class="g-live-row">
+                    <span class="g-dot-wp">W</span>
+                    <div><strong>my-blog</strong><small>127.0.0.1:8081</small></div>
+                    <em>● Live</em>
+                  </div>
+                  <div class="g-live-row">
+                    <span class="g-dot-lv">L</span>
+                    <div><strong>my-api</strong><small>127.0.0.1:8091</small></div>
+                    <em>● Live</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 data-i18n="s3_t">1-Click Install & Go Live</h3>
+            <p data-i18n="s3_d">Pick WordPress or Laravel, type a name, watch real <code>0% → 100%</code> progress, and open your live local site.</p>
+          </article>
+        </div>
+
+        <!-- Animated Mini Pipeline Strip -->
+        <div class="pipeline-strip reveal">
+          <div class="pipe-node"><span class="pipe-dot"></span><span data-i18n="p1">Download (65.6 KB)</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-node"><span class="pipe-dot"></span><span data-i18n="p2">Extract Folder</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-node"><span class="pipe-dot"></span><span data-i18n="p3">Auto-Detect Engines</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-node pipe-win"><span class="pipe-dot green"></span><span data-i18n="p4">Live Local Site!</span></div>
         </div>
       </div>
     </section>
@@ -110,14 +239,14 @@
     <!-- Bento Features -->
     <section class="section" id="features">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <span class="eyebrow" data-i18n="feat_eye">Built for Speed & Simplicity</span>
           <h2 data-i18n="feat_title">Everything a modern PHP developer needs.</h2>
           <p data-i18n="feat_sub">No confusing Apache configs, no stuck installers, no paid paywalls.</p>
         </div>
 
         <div class="features-grid">
-          <article class="feat-card feat-wide">
+          <article class="feat-card feat-wide reveal" style="--sd:0ms">
             <div class="feat-icon wp">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
@@ -125,7 +254,7 @@
             <p data-i18n="f1_d">Pre-cached WordPress core copied with 16-thread native robocopy. Auto-creates the MariaDB database, generates unique security salts in <code>wp-config.php</code>, and launches with pretty permalinks immediately.</p>
           </article>
 
-          <article class="feat-card">
+          <article class="feat-card reveal" style="--sd:90ms">
             <div class="feat-icon rose">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
@@ -133,7 +262,7 @@
             <p data-i18n="f2_d">Auto-installs Composer, scaffolds Laravel, configures <code>.env</code>, runs migrations, and gives you 1-click Artisan buttons right inside the app.</p>
           </article>
 
-          <article class="feat-card">
+          <article class="feat-card reveal" style="--sd:0ms">
             <div class="feat-icon green">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
             </div>
@@ -141,7 +270,7 @@
             <p data-i18n="f3_d">Start/stop MariaDB gracefully, browse databases & tables, run SQL queries with live tabular output, and export 1-click <code>.sql</code> backups.</p>
           </article>
 
-          <article class="feat-card">
+          <article class="feat-card reveal" style="--sd:90ms">
             <div class="feat-icon rose">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             </div>
@@ -149,7 +278,7 @@
             <p data-i18n="f4_d">Never guess if an install is stuck. Watch exact download megabytes, step-by-step checkmarks, elapsed time, and live console logs.</p>
           </article>
 
-          <article class="feat-card">
+          <article class="feat-card reveal" style="--sd:180ms">
             <div class="feat-icon wp">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </div>
@@ -157,7 +286,7 @@
             <p data-i18n="f5_d">Share any local WordPress or Laravel project with clients in one click using Cloudflare Quick Tunnels — zero port forwarding.</p>
           </article>
 
-          <article class="feat-card feat-wide">
+          <article class="feat-card feat-wide reveal" style="--sd:90ms">
             <div class="feat-icon green">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
@@ -168,84 +297,56 @@
       </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="section section-soft" id="how">
-      <div class="container">
-        <div class="sec-head">
-          <span class="eyebrow" data-i18n="how_eye">Quick Setup</span>
-          <h2 data-i18n="how_title">Up and running in 3 simple steps.</h2>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">01</span>
-            <h3 data-i18n="s1_t">Download & Extract</h3>
-            <p data-i18n="s1_d">Click Download Free to grab <code>DevDock-v4.0-Windows.zip</code> (just 65.6 KB) and extract it to any folder.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">02</span>
-            <h3 data-i18n="s2_t">Launch DevDock.exe</h3>
-            <p data-i18n="s2_d">Double-click <code>DevDock.exe</code>. It automatically detects your PHP, MariaDB, Node.js, Git, and VS Code.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">03</span>
-            <h3 data-i18n="s3_t">Install in One Click</h3>
-            <p data-i18n="s3_d">Hit WordPress or Laravel, type a project name, watch it reach 100%, and open your live local site right away.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Comparison -->
-    <section class="section" id="compare">
+    <section class="section section-soft" id="compare">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <span class="eyebrow" data-i18n="cmp_eye">Why DevDock?</span>
           <h2 data-i18n="cmp_title">Cleaner, lighter, and built for today.</h2>
         </div>
-        <div class="compare-wrap">
+        <div class="compare-wrap reveal">
           <table class="compare-table">
             <thead>
               <tr>
-                <th>Feature</th>
+                <th data-i18n="c_feat">Feature</th>
                 <th class="hl">DevDock Free</th>
                 <th>XAMPP</th>
-                <th>Paid Tools</th>
+                <th data-i18n="c_paid">Paid Tools</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Price</td>
-                <td class="hl"><strong>100% Free</strong></td>
-                <td>Free</td>
+                <td data-i18n="c_price">Price</td>
+                <td class="hl"><strong data-i18n="c_free">100% Free</strong></td>
+                <td data-i18n="c_free2">Free</td>
                 <td>$10–$99/yr</td>
               </tr>
               <tr>
-                <td>1-Click WordPress Installer</td>
-                <td class="hl yes">✓ (~2.5s cached)</td>
-                <td class="no">Manual setup</td>
+                <td data-i18n="c_wp">1-Click WordPress Installer</td>
+                <td class="hl yes" data-i18n="c_wp_v">✓ (~2.5s cached)</td>
+                <td class="no" data-i18n="c_manual">Manual setup</td>
                 <td class="yes">✓</td>
               </tr>
               <tr>
-                <td>1-Click Laravel + Artisan Runner</td>
-                <td class="hl yes">✓ Built-in</td>
-                <td class="no">Manual CLI</td>
-                <td>Partial</td>
+                <td data-i18n="c_lv">1-Click Laravel + Artisan Runner</td>
+                <td class="hl yes" data-i18n="c_built">✓ Built-in</td>
+                <td class="no" data-i18n="c_manual2">Manual CLI</td>
+                <td data-i18n="c_part">Partial</td>
               </tr>
               <tr>
-                <td>Built-in SQL Explorer & Backup</td>
-                <td class="hl yes">✓ Built-in</td>
+                <td data-i18n="c_db">Built-in SQL Explorer & Backup</td>
+                <td class="hl yes" data-i18n="c_built2">✓ Built-in</td>
                 <td>phpMyAdmin</td>
-                <td>External app</td>
+                <td data-i18n="c_ext">External app</td>
               </tr>
               <tr>
-                <td>Free Public HTTPS Share Link</td>
-                <td class="hl yes">✓ 1-click</td>
+                <td data-i18n="c_share">Free Public HTTPS Share Link</td>
+                <td class="hl yes" data-i18n="c_1c">✓ 1-click</td>
                 <td class="no">✕</td>
                 <td class="yes">✓</td>
               </tr>
               <tr>
-                <td>App Download Size</td>
+                <td data-i18n="c_size">App Download Size</td>
                 <td class="hl"><strong>65.6 KB</strong></td>
                 <td>~150 MB</td>
                 <td>~200–400 MB</td>
@@ -259,16 +360,16 @@
     <!-- Dedicated Download Box -->
     <section class="section" id="download-box">
       <div class="container">
-        <div class="dl-card">
+        <div class="dl-card reveal">
           <div class="dl-left">
-            <span class="eyebrow light">Direct Download · Windows</span>
+            <span class="eyebrow light" data-i18n="dl_eye">Direct Download · Windows</span>
             <h2 data-i18n="dl_title">Ready to build faster locally?</h2>
             <p data-i18n="dl_sub">Download the clean, portable Windows release directly. No sign-up, no ads, no tracking.</p>
             <div class="dl-meta-grid">
-              <div><span>Version</span><strong>v4.0.0</strong></div>
-              <div><span>File Size</span><strong>65.6 KB (.zip)</strong></div>
-              <div><span>Platform</span><strong>Windows 10 / 11 (x64)</strong></div>
-              <div><span>License</span><strong>Free Edition</strong></div>
+              <div><span data-i18n="m_ver">Version</span><strong>v4.0.0</strong></div>
+              <div><span data-i18n="m_size">File Size</span><strong>65.6 KB (.zip)</strong></div>
+              <div><span data-i18n="m_plat">Platform</span><strong>Windows 10 / 11 (x64)</strong></div>
+              <div><span data-i18n="m_lic">License</span><strong data-i18n="m_lic_v">Free Edition</strong></div>
             </div>
             <div class="hash-row">
               <span>SHA-256:</span>
@@ -277,17 +378,17 @@
             </div>
           </div>
           <div class="dl-right">
-            <a class="btn btn-primary btn-xl" href="./downloads/DevDock-v4.0-Windows.zip" download data-download="true">
+            <a class="btn btn-primary btn-xl btn-shimmer" href="./downloads/DevDock-v4.0-Windows.zip" download data-download="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="dl_btn">Download DevDock v4.0</span>
             </a>
             <div class="req-box">
               <strong data-i18n="req_title">System Requirements</strong>
               <ul>
-                <li>Windows 10 or 11 (64-bit)</li>
-                <li>Node.js (v18+), PHP 8.x & MariaDB/MySQL</li>
-                <li>Microsoft Edge or Google Chrome (pre-installed on Windows)</li>
-                <li>Optional: Git, VS Code & <code>cloudflared</code> for sharing</li>
+                <li data-i18n="r1">Windows 10 or 11 (64-bit)</li>
+                <li data-i18n="r2">Node.js (v18+), PHP 8.x & MariaDB/MySQL</li>
+                <li data-i18n="r3">Microsoft Edge or Google Chrome</li>
+                <li data-i18n="r4">Optional: Git, VS Code & <code>cloudflared</code></li>
               </ul>
             </div>
           </div>
@@ -298,29 +399,29 @@
     <!-- FAQ -->
     <section class="section section-soft" id="faq">
       <div class="container faq-container">
-        <div class="sec-head">
-          <span class="eyebrow">FAQ</span>
+        <div class="sec-head reveal">
+          <span class="eyebrow" data-i18n="faq_eye">FAQ</span>
           <h2 data-i18n="faq_title">Frequently asked questions</h2>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" open>
+          <details class="faq-item reveal" open>
             <summary data-i18n="q1">Is DevDock really 100% free?</summary>
             <p data-i18n="a1">Yes — completely free with no account, subscription, or locked features. All core tools run locally on your Windows PC.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary data-i18n="q2">What is inside the 65.6 KB download ZIP?</summary>
             <p data-i18n="a2">The clean release includes <code>DevDock.exe</code>, <code>Start-DevDock.bat</code>, <code>Restart-DevDock.bat</code>, the full studio backend & White + Rose UI, the icon & C# launcher source, and <code>README.md</code>. None of your personal projects or databases are bundled.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary data-i18n="q3">Why does Windows SmartScreen sometimes warn on new .exe files?</summary>
             <p data-i18n="a3">Because DevDock is an independent free tool without a paid code-signing certificate. Click <strong>More info → Run anyway</strong>, or launch via <code>Start-DevDock.bat</code>. The complete launcher source code is included inside <code>launcher/</code> for full transparency.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary data-i18n="q4">Can I import my existing WordPress or Laravel projects?</summary>
             <p data-i18n="a4">Yes! Open the <strong>Sites</strong> page, click <strong>Import Folder</strong>, select WordPress or Laravel, paste your existing project path, and manage it right alongside new sites.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary data-i18n="q5">Does it require XAMPP or Laragon?</summary>
             <p data-i18n="a5">No. It auto-detects standalone PHP 8.x and MariaDB installations — and also works smoothly if you already have PHP/MySQL inside XAMPP or Laragon.</p>
           </details>
@@ -333,12 +434,13 @@
     <div class="container footer-inner">
       <div class="brand">
         <span class="brand-name">DevDock</span>
-        <span class="muted">· Free Local Server Studio for WordPress & Laravel</span>
+        <span class="muted" data-i18n="foot_txt">· Free Local Server Studio for WordPress & Laravel</span>
       </div>
       <div class="footer-links">
-        <a href="#features">Features</a>
-        <a href="#download-box">Download</a>
-        <a href="#faq">FAQ</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#how" data-i18n="nav_how">Install Guide</a>
+        <a href="#download-box" data-i18n="btn_download">Download</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </div>
     </div>
   </footer>
@@ -356,8 +458,8 @@
         <li data-i18n="mod_s3">Click <strong>WordPress</strong> or <strong>Laravel</strong> and go live in seconds!</li>
       </ol>
       <div class="dl-modal-foot">
-        <a class="btn btn-primary" href="./downloads/DevDock-v4.0-Windows.zip" download>Download Again</a>
-        <button class="btn btn-ghost" id="dl-modal-done">Got it</button>
+        <a class="btn btn-primary" href="./downloads/DevDock-v4.0-Windows.zip" download data-i18n="mod_again">Download Again</a>
+        <button class="btn btn-ghost" id="dl-modal-done" data-i18n="mod_ok">Got it</button>
       </div>
     </div>
   </div>
